@@ -1,0 +1,13 @@
+# netlify.toml — deployment config for jawahars.netlify.app
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Lets the frontend call a clean "/api/contact" path instead of the
+# longer default "/.netlify/functions/contact" URL.
+[[redirects]]
+  from = "/api/contact"
+  to = "/.netlify/functions/contact"
+  status = 200
+  force = true
